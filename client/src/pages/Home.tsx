@@ -22,7 +22,7 @@ import {
 
 const logoUrl = "https://msadvogados.site/wp-content/uploads/2020/03/cropped-totonho2.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
-const privacyUrl = "https://msadvogados.site/politica-de-privacidade/";
+const privacyUrl = "/politica-de-privacidade/";
 const whatsappUrl = "https://wa.me/5511953289714";
 
 const practiceAreas = [

@@ -276,3 +276,48 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+.privacy-page { background: var(--paper); min-height: 100vh; }
+.privacy-hero { padding: 92px 0 74px; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.privacy-hero::after { content: ""; position: absolute; width: 480px; height: 480px; border: 1px solid rgba(213,175,98,.24); border-radius: 50%; right: -140px; top: -235px; box-shadow: 0 0 0 52px rgba(213,175,98,.04), 0 0 0 104px rgba(213,175,98,.025); }
+.privacy-hero h1 { position: relative; z-index: 1; margin: 25px 0 27px; font-family: "Cormorant Garamond", serif; font-size: clamp(57px, 8vw, 105px); font-weight: 500; line-height: .8; letter-spacing: -.06em; text-transform: uppercase; }
+.privacy-hero h1 em { color: var(--gold); font-style: italic; text-transform: none; font-weight: 400; }
+.privacy-breadcrumb { position: relative; z-index: 1; display: flex; gap: 12px; align-items: center; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .11em; font-size: 9px; }
+.privacy-breadcrumb a:hover { color: var(--gold); }
+.privacy-breadcrumb strong { color: #fff; font-weight: 600; }
+.privacy-content { background: #fff; }
+.privacy-layout { display: grid; grid-template-columns: 270px minmax(0, 760px); justify-content: space-between; gap: 80px; align-items: start; }
+.privacy-aside { position: sticky; top: 25px; }
+.privacy-aside__card { padding: 25px 22px; background: var(--blue-deep); color: #fff; }
+.privacy-aside__card svg { color: var(--gold); margin-bottom: 18px; }
+.privacy-aside__card strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 29px; font-weight: 500; line-height: .95; }
+.privacy-aside__card p { margin: 13px 0 0; color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.55; }
+.privacy-index { display: flex; flex-direction: column; gap: 0; margin: 29px 0 28px; border-top: 1px solid var(--line); }
+.privacy-index span { padding: 14px 0 10px; color: var(--coral); text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; }
+.privacy-index a { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.25; transition: color 180ms ease, padding 180ms var(--ease-out); }
+.privacy-index a:hover { padding-left: 7px; color: var(--blue-deep); }
+.privacy-article { border-top: 1px solid var(--line); }
+.privacy-section { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 22px; padding: 36px 0 39px; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
+.privacy-section__number { color: var(--gold); font-size: 11px; letter-spacing: .1em; padding-top: 9px; }
+.privacy-section h2 { margin: 0 0 19px; font-family: "Cormorant Garamond", serif; font-size: 38px; font-weight: 600; line-height: .95; letter-spacing: -.025em; }
+.privacy-section h3 { margin: 28px 0 9px; color: var(--blue-deep); font-family: "Cormorant Garamond", serif; font-size: 25px; font-weight: 600; line-height: 1; }
+.privacy-section p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.privacy-section p:last-child { margin-bottom: 0; }
+.privacy-section a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
+.privacy-section a:hover { color: var(--coral); }
+@media (max-width: 850px) {
+  .privacy-layout { grid-template-columns: 1fr; gap: 52px; }
+  .privacy-aside { position: static; }
+  .privacy-index { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .privacy-index span { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .privacy-hero { padding: 70px 0 56px; }
+  .privacy-layout { gap: 40px; }
+  .privacy-section { grid-template-columns: 31px minmax(0, 1fr); gap: 12px; padding: 29px 0 32px; }
+  .privacy-section h2 { font-size: 32px; }
+  .privacy-section h3 { font-size: 23px; }
+  .privacy-section p { font-size: 13px; }
+  .privacy-index { grid-template-columns: 1fr; }
+}

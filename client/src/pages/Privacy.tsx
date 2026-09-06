@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Facebook, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 
 const logoUrl = "https://msadvogados.site/wp-content/uploads/2020/03/cropped-totonho2.png";
+const footerLogoUrl = "/manus-storage/msadvogados-footer-logo_a09aab58.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
 const whatsappUrl = "https://wa.me/5511953289714";
 
@@ -72,7 +73,7 @@ export default function Privacy() {
         <section className="privacy-hero"><div className="container"><span className="eyebrow eyebrow--gold">MS ADVOGADOS · TRANSPARÊNCIA E SEGURANÇA</span><h1>Política de <em>privacidade.</em></h1><div className="privacy-breadcrumb"><a href="/">Página inicial</a><span>/</span><strong>Política de privacidade</strong></div></div></section>
         <section className="privacy-content section"><div className="container privacy-layout"><aside className="privacy-aside"><div className="privacy-aside__card"><ShieldCheck size={24} /><strong>Sua privacidade importa.</strong><p>Esta política explica quais dados podem ser coletados, por que são utilizados e quais são os seus direitos.</p></div><nav className="privacy-index" aria-label="Índice da política"><span>Nesta página</span>{sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}</nav><a className="text-link" href="/" ><ArrowLeft size={15} /> Voltar para a home</a></aside><article className="privacy-article">{sections.map((section, index) => <section id={section.id} className="privacy-section" key={section.id}><span className="privacy-section__number">{String(index + 1).padStart(2, "0")}</span><div><h2>{section.title}</h2>{section.content}</div></section>)}</article></div></section>
       </main>
-      <footer className="site-footer"><div className="container footer__top"><a className="brand brand--footer" href="/"><img src={logoUrl} alt="" /><span><strong>MS</strong><small>ADVOGADOS</small></span></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos</p><a href="/" className="back-top">Voltar para a home <ArrowUpRight size={15} /></a></div><div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href="/politica-de-privacidade/">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div></footer>
+      <footer className="site-footer"><div className="container footer__top"><a className="brand brand--footer" href="/"><img src={footerLogoUrl} alt="Marcos Augusto dos Santos Advogados" /></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos</p><a href="/" className="back-top">Voltar para a home <ArrowUpRight size={15} /></a></div><div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href="/politica-de-privacidade/">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div></footer>
     </div>
   );
 }

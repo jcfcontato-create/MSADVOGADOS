@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 const logoUrl = "https://msadvogados.site/wp-content/uploads/2020/03/cropped-totonho2.png";
+const footerLogoUrl = "/manus-storage/msadvogados-footer-logo_a09aab58.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
 const privacyUrl = "/politica-de-privacidade/";
 const whatsappUrl = "https://wa.me/5511953289714";
@@ -332,7 +333,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer__top"><a className="brand brand--footer" href="#top"><img src={logoUrl} alt="" /><span><strong>MS</strong><small>ADVOGADOS</small></span></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos</p><a href="#top" className="back-top">Voltar ao topo <ArrowUpRight size={15} /></a></div>
+        <div className="container footer__top"><a className="brand brand--footer" href="#top"><img src={footerLogoUrl} alt="Marcos Augusto dos Santos Advogados" /></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos</p><a href="#top" className="back-top">Voltar ao topo <ArrowUpRight size={15} /></a></div>
         <div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href={privacyUrl} target="_blank" rel="noreferrer">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div>
       </footer>
 

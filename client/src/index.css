@@ -180,6 +180,8 @@ img { max-width: 100%; display: block; }
 .contact-form input:not([type=checkbox]):focus, .contact-form textarea:focus { border-color: var(--blue); }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #a1abad; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.contact-form label.consent { display: flex; align-items: flex-start; gap: 8px; }
+.contact-form label.consent input[type="checkbox"] { flex: 0 0 auto; width: auto; margin: 2px 0 0; }
 .consent--dark { color: var(--muted); margin: -2px 0 0; }
 .consent--dark a { color: var(--blue-deep); }
 .contact-form .button { justify-self: start; width: auto; min-width: 185px; }

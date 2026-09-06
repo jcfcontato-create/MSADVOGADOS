@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -166,6 +166,21 @@ export default function Home() {
   const [cookieOpen, setCookieOpen] = useState(true);
 
   const closeMenu = () => setMenuOpen(false);
+  const handleWhatsAppSubmit = (event: FormEvent<HTMLFormElement>, formName: string) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const message = [
+      `Olá, MS Advogados. Gostaria de solicitar ${formName}.`,
+      "",
+      `Nome: ${data.get("nome") || "Não informado"}`,
+      `E-mail: ${data.get("email") || "Não informado"}`,
+      `Telefone: ${data.get("telefone") || "Não informado"}`,
+      `Mensagem: ${data.get("mensagem") || "Não informada"}`,
+    ].join("\n");
+    window.open(`${whatsappUrl}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setFormSent(true);
+    event.currentTarget.reset();
+  };
 
   return (
     <div className="site-shell">
@@ -215,11 +230,11 @@ export default function Home() {
               <div className="consult-card__tag"><Sparkles size={14} /> Atendimento sob medida</div>
               <h2>Faça-nos uma consulta.</h2>
               <p>Assim que você entrar em contato, nossa equipe de especialistas lhe retornará.</p>
-              <form onSubmit={(event) => { event.preventDefault(); setFormSent(true); }}>
-                <label><span className="sr-only">Nome</span><input required type="text" placeholder="Nome" /></label>
-                <label><span className="sr-only">E-mail</span><input required type="email" placeholder="E-mail" /></label>
-                <label><span className="sr-only">Com DDD</span><input required type="tel" placeholder="Com DDD" /></label>
-                <label><span className="sr-only">Mensagem</span><textarea required placeholder="Mensagem" rows={3} /></label>
+              <form onSubmit={(event) => handleWhatsAppSubmit(event, "uma consulta") }>
+                <label><span className="sr-only">Nome</span><input required name="nome" type="text" placeholder="Nome" /></label>
+                <label><span className="sr-only">E-mail</span><input required name="email" type="email" placeholder="E-mail" /></label>
+                <label><span className="sr-only">Com DDD</span><input required name="telefone" type="tel" placeholder="Com DDD" /></label>
+                <label><span className="sr-only">Mensagem</span><textarea required name="mensagem" placeholder="Mensagem" rows={3} /></label>
                 <label className="consent"><input required type="checkbox" /> <span>Li e aceito os <a href={privacyUrl} target="_blank" rel="noreferrer">Termos de Políticas de privacidade.</a></span></label>
                 <button className="button button--coral" type="submit">{formSent ? "Mensagem enviada" : "Enviar consulta"} <ArrowUpRight size={17} /></button>
               </form>
@@ -319,10 +334,10 @@ export default function Home() {
             </div>
             <div className="contact__form-wrap">
               <div className="contact__form-heading"><span>Agende sua consulta online</span><strong>Conte-nos como podemos ajudar.</strong></div>
-              <form className="contact-form" onSubmit={(event) => { event.preventDefault(); setFormSent(true); }}>
-                <div className="form-grid"><label><span>Seu nome</span><input required type="text" placeholder="Como podemos chamar você?" /></label><label><span>Seu e-mail</span><input required type="email" placeholder="voce@email.com" /></label></div>
-                <label><span>Telefone</span><input required type="tel" placeholder="Com DDD" /></label>
-                <label><span>Mensagem</span><textarea required placeholder="Escreva brevemente como podemos ajudar" rows={5} /></label>
+              <form className="contact-form" onSubmit={(event) => handleWhatsAppSubmit(event, "um atendimento") }>
+                <div className="form-grid"><label><span>Seu nome</span><input required name="nome" type="text" placeholder="Como podemos chamar você?" /></label><label><span>Seu e-mail</span><input required name="email" type="email" placeholder="voce@email.com" /></label></div>
+                <label><span>Telefone</span><input required name="telefone" type="tel" placeholder="Com DDD" /></label>
+                <label><span>Mensagem</span><textarea required name="mensagem" placeholder="Escreva brevemente como podemos ajudar" rows={5} /></label>
                 <label className="consent consent--dark"><input required type="checkbox" /><span>Li e aceito os <a href={privacyUrl} target="_blank" rel="noreferrer">Termos de Políticas de privacidade.</a></span></label>
                 <button className="button button--coral" type="submit">{formSent ? "Mensagem enviada" : "Enviar mensagem"} <ArrowRight size={17} /></button>
               </form>

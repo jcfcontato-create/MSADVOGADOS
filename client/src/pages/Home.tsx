@@ -332,7 +332,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer__top"><a className="brand brand--footer" href="#top"><img src={footerLogoUrl} alt="Marcos Augusto dos Santos Advogados" /></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos</p><a href="#top" className="back-top">Voltar ao topo <ArrowUpRight size={15} /></a></div>
+        <div className="container footer__top"><a className="brand brand--footer" href="#top"><img src={footerLogoUrl} alt="Marcos Augusto dos Santos Advogados" /></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos. Site Desenvolvido por Gestão Express.</p><a href="#top" className="back-top">Voltar ao topo <ArrowUpRight size={15} /></a></div>
         <div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href={privacyUrl} target="_blank" rel="noreferrer">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div>
       </footer>
 

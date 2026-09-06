@@ -183,7 +183,6 @@ export default function Home() {
         <div className="container nav-wrap">
           <a className="brand" href="#top" aria-label="MS Advogados - início">
             <img src={logoUrl} alt="Logo MS Advogados" />
-            <span><strong>MS</strong><small>ADVOGADOS</small></span>
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((value) => !value)}>
             {menuOpen ? <X size={23} /> : <Menu size={23} />}

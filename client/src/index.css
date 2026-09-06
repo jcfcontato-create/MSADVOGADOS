@@ -40,9 +40,9 @@ img { max-width: 100%; display: block; }
 .topline a { display: flex; align-items: center; gap: 7px; transition: color 180ms ease; }
 .topline a:hover { color: var(--gold); }
 .site-header { position: relative; z-index: 20; background: rgba(248,246,241,.97); border-bottom: 1px solid rgba(16,39,53,.08); }
-.nav-wrap { min-height: 92px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.nav-wrap { min-height: 110px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
-.brand img { width: 43px; height: 43px; object-fit: contain; mix-blend-mode: multiply; }
+.brand img { width: 86px; height: 86px; object-fit: contain; mix-blend-mode: multiply; }
 .brand span { display: flex; flex-direction: column; line-height: .9; letter-spacing: .16em; }
 .brand strong { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 28px; letter-spacing: .06em; }
 .brand small { font-size: 8px; letter-spacing: .22em; margin-top: 5px; }
@@ -218,7 +218,7 @@ img { max-width: 100%; display: block; }
   .topline__links { width: 100%; justify-content: space-between; gap: 10px; }
   .topline__links a { font-size: 9px; }
   .topline__links a:first-child { display: none; }
-  .nav-wrap { min-height: 73px; }
+  .nav-wrap { min-height: 104px; }
   .menu-toggle { display: flex; }
   .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 15px 20px 23px; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 14px 22px rgba(16,39,53,.08); }
   .main-nav--open { display: flex; }
@@ -267,7 +267,7 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 440px) {
   .brand strong { font-size: 25px; }
-  .brand img { width: 36px; height: 36px; }
+  .brand img { width: 72px; height: 72px; }
   .areas-grid { grid-template-columns: 1fr; }
   .area-card__image-wrap { aspect-ratio: 1.45 / 1; }
   .contact-details { grid-template-columns: 1fr; }

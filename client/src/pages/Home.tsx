@@ -351,6 +351,8 @@ export default function Home() {
         <div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href={privacyUrl} target="_blank" rel="noreferrer">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div>
       </footer>
 
+      <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Falar com a MS Advogados pelo WhatsApp" title="Falar pelo WhatsApp"><MessageCircle size={25} /></a>
+
       {cookieOpen && <aside className="cookie-banner" aria-label="Aviso de cookies"><div><strong>Privacidade e cookies</strong><p>Usamos cookies em nosso site para fornecer a experiência mais relevante, lembrando suas preferências e visitas repetidas.</p></div><div className="cookie-banner__actions"><a href={privacyUrl} target="_blank" rel="noreferrer">Saiba mais</a><button type="button" onClick={() => setCookieOpen(false)}><Check size={15} /> Aceitar</button></div></aside>}
     </div>
   );

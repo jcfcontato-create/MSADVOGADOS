@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1788865809842,
+      "tag": "0000_nostalgic_joshua_kane",
+      "breakpoints": true
+    }
+  ]
+}

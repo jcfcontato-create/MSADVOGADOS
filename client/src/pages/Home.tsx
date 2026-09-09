@@ -20,8 +20,8 @@ import {
   X,
 } from "lucide-react";
 
-const logoUrl = "https://msadvogados.site/wp-content/uploads/2020/03/cropped-totonho2.png";
-const footerLogoUrl = "/manus-storage/msadvogados-footer-logo_a09aab58.png";
+const logoUrl = "/images/footer-logo.png";
+const footerLogoUrl = "/images/footer-logo.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
 const privacyUrl = "/politica-de-privacidade/";
 const whatsappUrl = "https://wa.me/5511953289714";
@@ -33,7 +33,7 @@ const practiceAreas = [
     title: "Reclamação Trabalhista",
     intro: "trabalhista",
     text: "Atuamos na esfera preventiva, em âmbito consultivo e contencioso, com foco na eliminação ou mitigação dos riscos trabalhistas.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-3.jpg",
+    image: "/images/h6-circle-img-3.jpg",
   },
   {
     index: "02",
@@ -41,7 +41,7 @@ const practiceAreas = [
     title: "Direito Criminal",
     intro: "No Caminho da Lei",
     text: "Utilizamos todo nosso know-how para oferecer a melhor defesa para seu caso.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-1.jpg",
+    image: "/images/h6-circle-img-1.jpg",
   },
   {
     index: "03",
@@ -49,7 +49,7 @@ const practiceAreas = [
     title: "Direito Médico",
     intro: "Danos pessoais",
     text: "Ações envolvendo planos de saúde, garantia de liminares, internação e tratamentos emergenciais.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-2.jpg",
+    image: "/images/h6-circle-img-2.jpg",
   },
   {
     index: "04",
@@ -57,7 +57,7 @@ const practiceAreas = [
     title: "Ações de Família",
     intro: "separação/divórcio",
     text: "Ampla atuação na área do direito de família em ações de pensão, guarda, visita e divórcio.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-8.jpg",
+    image: "/images/h6-circle-img-8.jpg",
   },
   {
     index: "05",
@@ -65,7 +65,7 @@ const practiceAreas = [
     title: "Para pessoas físicas e jurídicas",
     intro: "contratos",
     text: "Atuamos na elaboração e análise de contratos tanto para pessoas físicas como jurídicas proporcionando maior segurança no seu dia a dia.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-4.jpg",
+    image: "/images/h6-circle-img-4.jpg",
   },
   {
     index: "06",
@@ -73,7 +73,7 @@ const practiceAreas = [
     title: "Seguradoras e acidentes de trânsito",
     intro: "Danos ao veículo",
     text: "Possuímos ampla atuação em causas de acidentes de trânsito, seguradora de veículos, multas e suspensão/cassação de carteira de motorista.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-5.jpg",
+    image: "/images/h6-circle-img-5.jpg",
   },
   {
     index: "07",
@@ -81,7 +81,7 @@ const practiceAreas = [
     title: "Advocacia Mensal",
     intro: "contencioso empresarial",
     text: "Possuímos planos que cabem no bolso da sua empresa para que você se preocupe apenas com a gestão do negócio.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-6.jpg",
+    image: "/images/h6-circle-img-6.jpg",
   },
   {
     index: "08",
@@ -89,7 +89,7 @@ const practiceAreas = [
     title: "Consultoria em transações imobiliárias",
     intro: "No Caminho da Lei",
     text: "Na hora de comprar ou vender seu imóvel não deixe de contar com nossa assessoria.",
-    image: "https://msadvogados.site/wp-content/uploads/2020/03/h6-circle-img-7.jpg",
+    image: "/images/h6-circle-img-7.jpg",
   },
 ];
 

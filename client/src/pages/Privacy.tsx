@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Facebook, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 
-const logoUrl = "https://msadvogados.site/wp-content/uploads/2020/03/cropped-totonho2.png";
-const footerLogoUrl = "/manus-storage/msadvogados-footer-logo_a09aab58.png";
+const logoUrl = "/images/footer-logo.png";
+const footerLogoUrl = "/images/footer-logo.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
 const whatsappUrl = "https://wa.me/5511953289714";
 

@@ -58,10 +58,40 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  const markdownFor = (urlPath: string) => {
+    const clean = urlPath.replace(/\/+$/, "");
+    const name = clean === "" || clean === "/index.html" ? "index" : clean.replace(/^\//, "").replace(/\/index\.html$/, "");
+    if (!/^[a-z0-9-]+$/.test(name)) return null;
+    const file = path.join(distPath, `${name}.md`);
+    return fs.existsSync(file) ? { file, href: `/${name}.md` } : null;
+  };
 
-  // fall through to index.html if the file doesn't exist
+  // Agentes: Markdown sob demanda (Accept: text/markdown) e cabeçalho Link (RFC 8288).
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const md = markdownFor(req.path);
+    if (!md) return next();
+    res.vary("Accept");
+    res.append("Link", `<${md.href}>; rel="alternate"; type="text/markdown"`);
+    res.append("Link", `</llms.txt>; rel="describedby"; type="text/plain"`);
+    res.append("Link", `</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"`);
+    const accept = req.headers.accept ?? "";
+    if (/text\/markdown/i.test(accept) && !/text\/html/i.test(accept.split(",")[0])) {
+      res.type("text/markdown; charset=utf-8");
+      return res.sendFile(md.file);
+    }
+    next();
+  });
+
+  const setHeaders = (res: express.Response, filePath: string) => {
+    if (filePath.endsWith(".md")) res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+    else if (filePath.endsWith(".txt")) res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  };
+  app.use("/.well-known", express.static(path.join(distPath, ".well-known"), { setHeaders }));
+  app.use(express.static(distPath, { setHeaders }));
+
+  // Páginas inexistentes: 404 de verdade (não a home com status 200).
   app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+    res.status(404).sendFile(path.resolve(distPath, "404.html"));
   });
 }

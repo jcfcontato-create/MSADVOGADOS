@@ -1,13 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Regerado em dist/public/sitemap.xml a cada build por scripts/prerender.ts -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://msadvogados.site/</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://msadvogados.site/sobre/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msadvogados.site/contato/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msadvogados.site/termos-de-uso/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://msadvogados.site/politica-de-privacidade/</loc>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

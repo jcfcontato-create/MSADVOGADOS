@@ -18,28 +18,9 @@ export default function App() {
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://msadvogados.site${isPrivacy ? "/politica-de-privacidade/" : isFiles ? "/arquivos/" : "/"}`);
   }, [isFiles, isPrivacy]);
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "LegalService",
-    name: "MS Advogados de Dr. Marcos Augusto dos Santos",
-    url: `https://msadvogados.site${isPrivacy ? "/politica-de-privacidade/" : "/"}`,
-    telephone: "+55-11-95328-9714",
-    email: "contato@msadvogados.site",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Rua São Geraldo, 194 - Centro",
-      addressLocality: "Bom Jesus dos Perdões",
-      addressRegion: "SP",
-      addressCountry: "BR",
-    },
-    areaServed: "Bom Jesus dos Perdões e região",
-    sameAs: ["https://www.facebook.com/msadvogadosbjp"],
-  };
-
-  // make sure to consider if you need authentication for certain routes
+  // O JSON-LD é gerado no build (scripts/prerender.ts) direto no HTML, para ser lido sem JavaScript.
   return (
     <>
-      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       {isFiles ? <FileLibrary /> : isPrivacy ? <Privacy /> : <Home />}
     </>
   );

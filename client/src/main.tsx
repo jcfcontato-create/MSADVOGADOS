@@ -72,7 +72,10 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")!;
+
+// Páginas pré-renderizadas como HTML puro (sobre, contato, termos, 404) não montam o React.
+if (rootElement.dataset.static !== "true") createRoot(rootElement).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
       <App />

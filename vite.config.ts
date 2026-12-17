@@ -150,7 +150,11 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+// Plugins do editor Manus só no servidor de desenvolvimento: no build de produção eles
+// embutiam ~370 KB de script no HTML (empurrando conteúdo e confundindo agentes).
+const devOnly = (plugin: Plugin | Plugin[]): Plugin[] =>
+  (Array.isArray(plugin) ? plugin : [plugin]).map((p) => ({ ...p, apply: "serve" as const }));
+const plugins = [react(), tailwindcss(), ...devOnly(jsxLocPlugin() as Plugin), ...devOnly(vitePluginManusRuntime() as Plugin | Plugin[]), ...devOnly(vitePluginManusDebugCollector())];
 
 export default defineConfig({
   plugins,

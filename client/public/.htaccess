@@ -1,0 +1,56 @@
+# MS Advogados — hospedagem estática (Apache/LiteSpeed, ex.: Hostinger)
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Tipos de conteúdo para agentes
+AddType text/markdown .md
+AddType text/plain .txt
+AddDefaultCharset utf-8
+AddCharset utf-8 .md .txt .json
+<Files "server-card.json">
+  ForceType application/json
+</Files>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Markdown para agentes que pedem Accept: text/markdown
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L,E=MDNEG:1]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^([a-z0-9-]+)/?$ /$1.md [L,E=MDNEG:1]
+
+  # Sem catch-all: arquivos e pastas existentes são servidos; o resto cai no 404.html com status 404.
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Link (RFC 8288) e Vary nas páginas que têm versão Markdown
+  <If "%{REQUEST_URI} =~ m#^/(index\.html)?$#">
+    Header always append Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/((sobre|contato|termos-de-uso|politica-de-privacidade)/)?(index\.html)?$#">
+    Header always append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header always append Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header always append Vary "Accept"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/sobre/(index\.html)?$#">
+    Header always append Link "</sobre.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/contato/(index\.html)?$#">
+    Header always append Link "</contato.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/termos-de-uso/(index\.html)?$#">
+    Header always append Link "</termos-de-uso.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/politica-de-privacidade/(index\.html)?$#">
+    Header always append Link "</politica-de-privacidade.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <FilesMatch "\.md$">
+    Header always append Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "\.(md|txt|json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>

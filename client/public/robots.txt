@@ -1,5 +1,10 @@
+# Sinais de uso de conteúdo (https://contentsignals.org/)
+# search: indexação em buscadores; ai-input: uso em respostas de IA com fonte; ai-train: treinamento de modelos
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /__manus__/
+Disallow: /arquivos/
+Disallow: /api/
 
 Sitemap: https://msadvogados.site/sitemap.xml

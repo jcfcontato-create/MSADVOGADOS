@@ -25,6 +25,9 @@ const footerLogoUrl = "/images/footer-logo.png";
 const facebookUrl = "https://www.facebook.com/msadvogadosbjp";
 const privacyUrl = "/politica-de-privacidade/";
 const whatsappUrl = "https://wa.me/5511953289714";
+const telUrl = "tel:+5511953289714";
+// Formulários anotados para WebMCP declarativo (agentes no navegador).
+const consultFormTool = { toolname: "request_consultation", tooldescription: "Solicita uma consulta à MS Advogados: envia nome, e-mail, telefone com DDD e mensagem pelo WhatsApp do escritório." } as Record<string, string>;
 
 const practiceAreas = [
   {
@@ -190,7 +193,7 @@ export default function Home() {
           <div className="container topline__inner">
             <span>Atendimento personalizado para pessoas e empresas</span>
             <div className="topline__links">
-              <a href={whatsappUrl} target="_blank" rel="noreferrer"><Phone size={14} /> (11) 95328-9714</a>
+              <a href={telUrl}><Phone size={14} /> (11) 95328-9714</a>
               <a href="mailto:contato@msadvogados.site"><Mail size={14} /> contato@msadvogados.site</a>
             </div>
           </div>
@@ -207,7 +210,8 @@ export default function Home() {
             <a href="#areas" onClick={closeMenu}>Áreas de Atuação</a>
             <a href="#services" onClick={closeMenu}>Serviços</a>
             <a href="#blog" onClick={closeMenu}>Blog</a>
-            <a href="#contact" onClick={closeMenu}>Contato</a>
+            <a href="/sobre/" onClick={closeMenu}>Sobre</a>
+            <a href="/contato/" onClick={closeMenu}>Contato</a>
             <a className="nav-social" href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook da MS Advogados"><Facebook size={17} /></a>
           </nav>
         </div>
@@ -230,7 +234,7 @@ export default function Home() {
               <div className="consult-card__tag"><Sparkles size={14} /> Atendimento sob medida</div>
               <h2>Faça-nos uma consulta.</h2>
               <p>Assim que você entrar em contato, nossa equipe de especialistas lhe retornará.</p>
-              <form onSubmit={(event) => handleWhatsAppSubmit(event, "uma consulta") }>
+              <form {...consultFormTool} onSubmit={(event) => handleWhatsAppSubmit(event, "uma consulta") }>
                 <label><span className="sr-only">Nome</span><input required name="nome" type="text" placeholder="Nome" /></label>
                 <label><span className="sr-only">E-mail</span><input required name="email" type="email" placeholder="E-mail" /></label>
                 <label><span className="sr-only">Com DDD</span><input required name="telefone" type="tel" placeholder="Com DDD" /></label>
@@ -326,6 +330,7 @@ export default function Home() {
               <SectionHeading light kicker="Fale com a MS Advogados" title="Vamos conversar sobre o seu caso." text="Nossa equipe está pronta para entender sua necessidade e indicar o melhor caminho." />
               <div className="contact-details">
                 <a href="mailto:contato@msadvogados.site"><Mail size={18} /><span><small>E-mail</small>contato@msadvogados.site</span></a>
+                <a href={telUrl}><Phone size={18} /><span><small>Telefone</small>(11) 95328-9714</span></a>
                 <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} /><span><small>WhatsApp</small>(11) 95328-9714</span></a>
                 <div><MapPin size={18} /><span><small>Endereço</small>Rua São Geraldo, 194 - Centro<br />Bom Jesus dos Perdões - SP</span></div>
                 <div><Clock3 size={18} /><span><small>Horário de funcionamento</small>09:00hs as 17:00 hs<br />Funcionamento Seg. a Sex.</span></div>
@@ -334,7 +339,7 @@ export default function Home() {
             </div>
             <div className="contact__form-wrap">
               <div className="contact__form-heading"><span>Agende sua consulta online</span><strong>Conte-nos como podemos ajudar.</strong></div>
-              <form className="contact-form" onSubmit={(event) => handleWhatsAppSubmit(event, "um atendimento") }>
+              <form className="contact-form" {...consultFormTool} onSubmit={(event) => handleWhatsAppSubmit(event, "um atendimento") }>
                 <div className="form-grid"><label><span>Seu nome</span><input required name="nome" type="text" placeholder="Como podemos chamar você?" /></label><label><span>Seu e-mail</span><input required name="email" type="email" placeholder="voce@email.com" /></label></div>
                 <label><span>Telefone</span><input required name="telefone" type="tel" placeholder="Com DDD" /></label>
                 <label><span>Mensagem</span><textarea required name="mensagem" placeholder="Escreva brevemente como podemos ajudar" rows={5} /></label>
@@ -348,7 +353,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="container footer__top"><a className="brand brand--footer" href="#top"><img src={footerLogoUrl} alt="Marcos Augusto dos Santos Advogados" /></a><p>© Copyright – Todos os Direitos Reservados a MS Advogados de Dr. Marcos Augusto dos Santos. Site Desenvolvido por Gestão Express.</p><a href="#top" className="back-top">Voltar ao topo <ArrowUpRight size={15} /></a></div>
-        <div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href={privacyUrl} target="_blank" rel="noreferrer">Termos de uso e Privacidade</a><span>Bom Jesus dos Perdões — SP</span></div>
+        <div className="container footer__bottom"><span>Advogado Marcos Augusto dos Santos</span><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/termos-de-uso/">Termos de uso</a><a href={privacyUrl}>Política de privacidade</a><a href={telUrl}>(11) 95328-9714</a><a href="mailto:contato@msadvogados.site">contato@msadvogados.site</a><span>Bom Jesus dos Perdões — SP</span></div>
       </footer>
 
       <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Falar com a MS Advogados pelo WhatsApp" title="Falar pelo WhatsApp"><MessageCircle size={25} /></a>

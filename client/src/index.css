@@ -313,6 +313,15 @@ img { max-width: 100%; display: block; }
 .privacy-section p:last-child { margin-bottom: 0; }
 .privacy-section a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
 .privacy-section a:hover { color: var(--coral); }
+.static-article { max-width: 760px; padding: 24px 0 20px; }
+.static-article h2 { margin: 38px 0 16px; font-family: "Cormorant Garamond", serif; font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.static-article p, .static-article li { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.static-article p { margin: 0 0 14px; }
+.static-article p.lead { margin-top: 32px; color: var(--blue-deep); font-size: 18px; }
+.static-article ul { margin: 0 0 14px; padding-left: 20px; list-style: disc; }
+.static-article strong { color: var(--blue-deep); }
+.static-article a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
+.static-article a:hover { color: var(--coral); }
 @media (max-width: 850px) {
   .privacy-layout { grid-template-columns: 1fr; gap: 52px; }
   .privacy-aside { position: static; }

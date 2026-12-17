@@ -1,0 +1,25 @@
+# MS Advogados
+
+> Escritório de advocacia do Dr. Marcos Augusto dos Santos em Bom Jesus dos Perdões - SP (Brasil). Atendimento jurídico personalizado para pessoas e empresas em direito trabalhista, criminal, médico, família, contratos, seguros e acidentes de trânsito, advocacia mensal empresarial e consultoria imobiliária. Telefone/WhatsApp (11) 95328-9714, e-mail contato@msadvogados.site.
+
+O site está em português. Cada página tem uma versão em Markdown (também servida com `Accept: text/markdown`).
+
+## Páginas principais
+
+- [Página inicial](https://msadvogados.site/index.md): áreas de atuação, forma de trabalho e contato
+- [Sobre o escritório](https://msadvogados.site/sobre.md): quem somos e como atuamos
+- [Contato](https://msadvogados.site/contato.md): telefone, WhatsApp, e-mail, endereço e horário
+
+## Informações legais
+
+- [Termos de uso](https://msadvogados.site/termos-de-uso.md)
+- [Política de privacidade](https://msadvogados.site/politica-de-privacidade.md)
+
+## Para agentes
+
+- [MCP Server Card](https://msadvogados.site/.well-known/mcp/server-card.json): servidor MCP somente leitura com informações do escritório
+- [Sitemap](https://msadvogados.site/sitemap.xml)
+
+## Optional
+
+- [Facebook](https://www.facebook.com/msadvogadosbjp)

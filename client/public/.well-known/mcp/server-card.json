@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "site.msadvogados/info",
+  "title": "MS Advogados — informações do escritório",
+  "description": "Servidor MCP somente leitura com dados públicos da MS Advogados (Bom Jesus dos Perdões - SP): áreas de atuação, contatos, endereço e horário de atendimento.",
+  "websiteUrl": "https://msadvogados.site/",
+  "serverInfo": {
+    "name": "msadvogados-info",
+    "title": "MS Advogados",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://msadvogados.site/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://msadvogados.site/mcp"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://msadvogados.site/mcp" }
+  ],
+  "authentication": { "required": false },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    { "name": "get_firm_info", "description": "Retorna nome, descrição, endereço, horário e canais de contato do escritório." },
+    { "name": "list_practice_areas", "description": "Lista as áreas de atuação do escritório com uma descrição curta de cada uma." },
+    { "name": "get_contact_options", "description": "Retorna os canais de contato e um link de WhatsApp com mensagem pré-preenchida para agendar consulta." }
+  ]
+}

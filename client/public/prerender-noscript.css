@@ -1,0 +1,2 @@
+/* Sem JavaScript: mostra o conteúdo pré-renderizado. */
+.prerender-fallback{position:static;width:auto;height:auto;margin:0 auto;padding:2rem;max-width:60rem;overflow:visible;clip:auto;white-space:normal}
